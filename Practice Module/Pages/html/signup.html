@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up</title>
+    <link rel="stylesheet" href="/style">
+</head>
+<body>
+      <nav class="navbar navbar-dark bg-dark">
+        <div class="d-flex ms-auto me-5"> 
+              <a class="text-decoration-none btn btn-primary me-3" href="/">Home</a>
+            <a class="text-decoration-none btn btn-primary me-3"href="/about">About</a>
+            <a class="text-decoration-none btn btn-primary me-3"href="/signup">Signup</a>
+            <a class="text-decoration-none btn btn-primary me-3"href="/login">Login</a>
+        </div>
+    </nav>
+
+    <div class="card col-3 m-auto mt-5 bg-warning">
+        <div class="card-header text-center"><h2>Signup Page</h2></div>
+        <form class="formmain" action="">
+            <div class="card-body bg-warning py-3">
+                <label>Name:</label>
+                <input type="text" class="name form-control" placeholder="Enter your name">
+                <label>Email:</label>
+                <input type="email" class="email form-control" placeholder="Enter your email address">
+                <label>Dob:</label>
+                <input type="date" class="dob form-control">
+                <label>Password:</label>
+                <input type="password" class="password form-control" placeholder="Set Password">
+            </div>
+            <div class="card-footer text-center bg-warning">
+                <button type="submit" class="btn btn-primary">Signup</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let name=document.querySelector('.name');
+        let email=document.querySelector('.email');
+        let dob=document.querySelector('.dob');
+        let password=document.querySelector('.password');
+        let submit=document.querySelector('.formmain');
+
+        submit.addEventListener("submit",async (event)=>{
+            event.preventDefault();
+            let storeData={name:name.value,
+                           email:email.value,
+                           dob:dob.value,
+                           password:password.value
+                            };
+
+                        name.value="";
+                        email.value="";
+                        dob.value="";
+                        password.value="";
+
+                            console.log(storeData);
+            try{
+                    let response= await fetch("/signupdata",{
+                        method:"POST",
+                        headers:{"Content-Type":"application/json"},
+                        body:JSON.stringify(storeData)
+                    });
+                    let userData=await response.json();
+                    alert(userData.message);
+                }
+            catch(error)
+            {
+                console.log(error.message);
+            }
+        })
+    </script>
+</body>
+</html>

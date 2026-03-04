@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include('./../particles/navbar.ejs') %>
+    <!-- <% if (locals.username) { %>
+     <form action="/logout" method="post">
+        <input type="submit" value="Logout">
+     </form>
+    <% } %> -->
+
+    <% if (locals.username) { %>
+        <button class="logout">Logout</button>
+     
+    <% } %>
+    <% if (!locals.username) { %>
+     <h1>Hii User</h1>
+    <% } %>
+
+    <% if (locals.username) { %>
+     <h1>Hii <%= username %></h1>
+    <% } %>
+    <h1>This is home page</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod, velit! Perspiciatis illum provident itaque odio sint harum soluta repellendus atque, laborum doloribus eos voluptatem modi sunt corporis, veniam voluptas ab officiis ipsam consectetur ut placeat ullam! Id alias aliquid a odit commodi quod minus iusto ab, corporis repellat, fugit rem.</p>
+    
+    <% if (!locals.username) { %>
+     <h3>To know more login. <a href="/login">Login</a>   <a href="/signup">Signup</a></h3>
+    <% } %>
+
+    <% if (locals.username) { %>
+     <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repudiandae velit asperiores itaque minima est in ipsam soluta officiis, consequatur sequi, obcaecati porro dolore beatae illum necessitatibus neque adipisci labore. Minima saepe mollitia non dolor tenetur aut. Repellat, ipsum? Dolorem nulla id cum maiores nobis minima, cupiditate dolorum dicta voluptate, a fugiat accusantium nesciunt. Excepturi necessitatibus tempore tempora unde facilis maxime. Dolor distinctio quibusdam iste repellendus ea sint nobis tenetur doloremque ipsam, hic quaerat vero ducimus adipisci praesentium reiciendis, sequi fuga asperiores atque. Aperiam soluta beatae architecto veritatis quam quibusdam nisi laudantium fuga aspernatur? Eaque, non blanditiis dicta aspernatur soluta et cumque fuga, accusamus vitae, vero quaerat excepturi? Incidunt laborum natus delectus voluptatem aliquam blanditiis mollitia necessitatibus quo dolorum sint. Reprehenderit perferendis nemo beatae commodi hic facilis, quibusdam esse. Quasi, adipisci autem veritatis animi minima aperiam perferendis saepe, accusamus iusto obcaecati est, corporis esse dicta ipsam molestiae quo! Odio eveniet architecto adipisci voluptate aspernatur atque. Sed mollitia hic, illo totam eaque id voluptate error dolor dicta ipsa temporibus quis tenetur animi eligendi saepe. Maxime saepe nam illo quisquam, a officiis incidunt ipsam minima exercitationem laudantium atque quos facilis perferendis assumenda magni velit cum id hic perspiciatis. Inventore temporibus soluta nesciunt odio natus quo alias, minus sunt laborum. Ipsum rem eius deserunt qui eveniet labore? Nam quae, pariatur officiis enim eveniet quod illum quam esse nostrum necessitatibus doloremque excepturi rem dignissimos itaque quisquam quo labore ad commodi error reiciendis exercitationem deserunt eius! Officiis fugiat quod laboriosam molestias autem hic, culpa eaque dolores inventore distinctio at consectetur, perspiciatis error adipisci! Consequuntur recusandae deserunt similique animi quibusdam quas hic suscipit itaque accusantium, alias corporis, obcaecati debitis culpa ex quaerat! Excepturi adipisci quasi molestias accusantium obcaecati vel atque at odio. In distinctio autem alias eum dolor, quibusdam at tempore minima quae architecto dolore aperiam et.</p>
+    <% } %>
+
+    <script>
+        let logout=document.querySelector(".logout");
+        logout.addEventListener('click',async()=>{
+            let response=await fetch('/logout',{
+                method:'DELETE'
+            });
+            let data=await response.json();
+
+            if(data.status)
+            {
+                window.location.reload();
+            }
+        })
+    </script>
+</body>
+</html>

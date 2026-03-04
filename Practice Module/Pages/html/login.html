@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style">
+</head>
+<body>
+     <nav class="navbar navbar-dark bg-dark">
+        <div class="d-flex ms-auto me-5"> 
+              <a class="text-decoration-none btn btn-primary me-3" href="/">Home</a>
+            <a class="text-decoration-none btn btn-primary me-3"href="/about">About</a>
+            <a class="text-decoration-none btn btn-primary me-3"href="/signup">Signup</a>
+            <a class="text-decoration-none btn btn-primary me-3"href="/login">Login</a>
+        </div>
+    </nav>
+     <div class="card col-3 m-auto mt-5 bg-success text-white">
+        <div class="card-header text-center bg-primary"><h2>Login Page</h2></div>
+        <form class="login" action="">
+            <div class="card-body py-3">
+                <label>Email:</label>
+                <input type="email" class="email form-control" placeholder="Enter your email address">
+                <label>Password:</label>
+                <input type="password" class="password form-control" placeholder="Set Password">
+            </div>
+            <div class="card-footer text-center">
+                <button type="submit" class="btn btn-warning">Login</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let email=document.querySelector('.email');
+        let password=document.querySelector('.password');
+        let login=document.querySelector('.login');
+        let card=document.querySelector('.card');
+
+        login.addEventListener('submit',async(e)=>{
+            e.preventDefault();
+            const logData={email:email.value,
+                             password:password.value
+                            }
+                    console.log(logData);
+                    email.value="";
+                    password.value="";
+            try{
+                let response= await fetch('/loginData',{
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify(logData)
+                });
+                let data=await response.json();
+                
+                if(data.message !='Invalid Email' && data.message !='Invalid Password')
+                {
+                let value=document.createElement('p')
+                 value.innerText=data.message;
+                card.appendChild(value);
+                }
+                else
+                {
+                    alert(data.message);
+                }
+            }
+            catch(error)
+            {
+                alert(error.message);
+            }
+        })
+    </script>
+</body>
+</html>

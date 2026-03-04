@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="/">Home</a>
+    <div>If already have an account <a href="/login">Login</a></div>
+    <h1>Sign up</h1>
+    <form action="/signup" method="POST">
+        <input type="text" placeholder="Enter Username" name="username"> <br>
+        <input type="password" placeholder="Enter password" name="password"> <br>
+        <input type="number" placeholder="age" name="age"> <br>
+        <input type="submit">
+    </form>
+    <% if (locals.message) { %>
+     <h1 style="color: red;"><%= message %></h1>
+    <% } %>
+</body>
+</html>
